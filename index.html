@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт бытовой техники | Мастер на дом</title>
+  <meta name="description" content="Ремонт стиральных машин, холодильников, посудомоечных машин, плит и другой бытовой техники с выездом мастера на дом." />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f766e;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 15px;
+      color: #374151;
+    }
+
+    nav a:hover {
+      color: #0f766e;
+    }
+
+    .phone {
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      padding: 90px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      max-width: 650px;
+      color: #e0f2f1;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-card li::before {
+      content: "✓";
+      color: #0f766e;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0f766e;
+    }
+
+    .btn-primary:hover {
+      background: #ecfeff;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: #0f766e;
+      color: #ffffff;
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .btn-dark:hover {
+      background: #115e59;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      max-width: 650px;
+      margin: 0 auto 45px;
+      font-size: 18px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+      transition: 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #0f766e;
+      font-size: 18px;
+    }
+
+    .features {
+      background: #ffffff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 25px;
+      border-radius: 16px;
+      background: #f8fafc;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 32px;
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .step p {
+      color: #6b7280;
+    }
+
+    .prices {
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    th, td {
+      padding: 18px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contact {
+      background: linear-gradient(120deg, #111827, #0f766e);
+      color: #ffffff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-size: 38px;
+      margin-bottom: 16px;
+    }
+
+    .contact p {
+      color: #d1fae5;
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+      font-size: 18px;
+    }
+
+    form {
+      background: #ffffff;
+      color: #111827;
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #0b1220;
+      color: #cbd5e1;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services,
+      .features-grid,
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services,
+      .features-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">ТехноМастер</a>
+
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#prices">Цены</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <a class="phone" href="tel:+79990000000">+7 999 000-00-00</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Ремонт бытовой техники с выездом на дом</h1>
+          <p>
+            Быстро диагностируем неисправность, согласуем стоимость и выполним ремонт
+            стиральных машин, холодильников, посудомоечных машин, плит и другой техники.
+          </p>
+          <a href="#contact" class="btn btn-primary">Вызвать мастера</a>
+        </div>
+
+        <div class="hero-card">
+          <h3>Почему выбирают нас</h3>
+          <ul>
+            <li>Выезд мастера в день обращения</li>
+            <li>Диагностика перед ремонтом</li>
+            <li>Гарантия на работы и запчасти</li>
+            <li>Честные цены без скрытых доплат</li>
+            <li>Опытные мастера с практикой от 5 лет</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <p class="section-subtitle">
+          Ремонтируем популярные виды бытовой техники на дому и в мастерской.
+        </p>
+
+        <div class="services">
+          <div class="service-card">
+            <div class="icon">🧺</div>
+            <h3>Стиральные машины</h3>
+            <p>Не сливает воду, не греет, шумит, не включается, протекает.</p>
+            <div class="price">от 900 ₽</div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">❄️</div>
+            <h3>Холодильники</h3>
+            <p>Не морозит, течёт, шумит, намерзает лёд, не отключается.</p>
+            <div class="price">от 1200 ₽</div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🍽️</div>
+            <h3>Посудомоечные машины</h3>
+            <p>Плохо моет, не набирает воду, выдаёт ошибку, не сливает.</p>
+            <div class="price">от 1000 ₽</div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🔥</div>
+            <h3>Плиты и духовки</h3>
+            <p>Не греет конфорка, не работает духовка, сбои панели управления.</p>
+            <div class="price">от 1100 ₽</div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">☕</div>
+            <h3>Кофемашины</h3>
+            <p>Не подаёт воду, не мелет кофе, протекает, требуется чистка.</p>
+            <div class="price">от 1300 ₽</div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🌬️</div>
+            <h3>Мелкая техника</h3>
+            <p>Ремонт микроволновок, пылесосов, вытяжек и другой техники.</p>
+            <div class="price">от 800 ₽</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages" class="features">
+      <div class="container">
+        <h2 class="section-title">Преимущества сервиса</h2>
+        <p class="section-subtitle">
+          Работаем аккуратно, быстро и прозрачно — вы заранее знаете стоимость ремонта.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature">
+            <strong>24/7</strong>
+            Заявки принимаются ежедневно
+          </div>
+
+          <div class="feature">
+            <strong>5+</strong>
+            Лет опыта у мастеров
+          </div>
+
+          <div class="feature">
+            <strong>90%</strong>
+            Ремонтов выполняем за один визит
+          </div>
+
+          <div class="feature">
+            <strong>12 мес.</strong>
+            Гарантия на работы
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Как мы работаем</h2>
+        <p class="section-subtitle">
+          Всего четыре простых шага до исправной техники.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Заявка</h3>
+            <p>Вы оставляете заявку на сайте или звоните нам по телефону.</p>
+          </div>
+
+          <div class="step">
+            <h3>Диагностика</h3>
+            <p>Мастер приезжает, проверяет технику и определяет неисправность.</p>
+          </div>
+
+          <div class="step">
+            <h3>Ремонт</h3>
+            <p>Согласовываем цену и выполняем ремонт с использованием запчастей.</p>
+          </div>
+
+          <div class="step">
+            <h3>Гарантия</h3>
+            <p>Вы получаете исправную технику и гарантию на выполненные работы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="prices">
+      <div class="container">
+        <h2 class="section-title">Примерные цены</h2>
+        <p class="section-subtitle">
+          Итоговая стоимость зависит от модели техники, сложности ремонта и запчастей.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Услуга</th>
+              <th>Стоимость</th>
+              <th>Срок выполнения</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Диагностика техники</td>
+              <td>от 500 ₽</td>
+              <td>20–40 минут</td>
+            </tr>
+            <tr>
+              <td>Замена насоса стиральной машины</td>
+              <td>от 1800 ₽</td>
+              <td>1–2 часа</td>
+            </tr>
+            <tr>
+              <td>Ремонт холодильника</td>
+              <td>от 2500 ₽</td>
+              <td>1–3 часа</td>
+            </tr>
+            <tr>
+              <td>Ремонт посудомоечной машины</td>
+              <td>от 2000 ₽</td>
+              <td>1–2 часа</td>
+            </tr>
+            <tr>
+              <td>Замена нагревательного элемента</td>
+              <td>от 1700 ₽</td>
+              <td>1 час</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Оставьте заявку на ремонт</h2>
+          <p>
+            Опишите проблему, и мы свяжемся с вами для уточнения деталей и времени приезда мастера.
+          </p>
+
+          <div class="contact-info">
+            <div>Телефон: <a href="tel:+79990000000">+7 999 000-00-00</a></div>
+            <div>Email: <a href="mailto:info@technomaster.ru">info@technomaster.ru</a></div>
+            <div>График: ежедневно с 8:00 до 22:00</div>
+            <div>Выезд: по городу и ближайшим районам</div>
+          </div>
+        </div>
+
+        <form onsubmit="sendForm(event)">
+          <input type="text" name="name" placeholder="Ваше имя" required />
+          <input type="tel" name="phone" placeholder="Телефон" required />
+
+          <select name="service" required>
+            <option value="">Выберите технику</option>
+            <option>Стиральная машина</option>
+            <option>Холодильник</option>
+            <option>Посудомоечная машина</option>
+            <option>Плита или духовка</option>
+            <option>Кофемашина</option>
+            <option>Другая техника</option>
+          </select>
+
+          <textarea name="message" placeholder="Опишите неисправность"></textarea>
+
+          <button class="btn btn-dark" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 ТехноМастер. Ремонт бытовой техники. Все права защищены.
+    </div>
+  </footer>
+
+  <script>
+    function sendForm(event) {
+      event.preventDefault();
+      alert("Спасибо! Ваша заявка отправлена. Мы скоро свяжемся с вами.");
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
